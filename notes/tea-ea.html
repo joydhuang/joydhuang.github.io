@@ -53,16 +53,16 @@
         </figure>
 
         <h2>The question</h2>
-        <p>Can a location's soil and climate tell you whether tea will grow there? I combined about 1,500 tea records from GBIF with WorldClim climate layers, SoilGrids soil data and elevation: 33 candidate variables in all.</p>
+        <p>Can a location's soil and climate tell you whether tea will grow there? I combined about 1,500 tea records from GBIF (the Global Biodiversity Information Facility) with WorldClim climate layers, SoilGrids soil data and elevation: 33 candidate variables in all.</p>
 
         <h2>Letting evolution choose</h2>
-        <p>Each candidate in the algorithm's population is a complete modelling decision: which learner to use (logistic regression, random forest, gradient boosting, SVM, a neural net or a MaxEnt-style model), its hyperparameters, and which of the 33 variables it may see. NSGA-II evolves these toward two goals at once: high accuracy and few variables. Instead of one winner, you get a menu of good models at every level of simplicity.</p>
+        <p>Each candidate in the algorithm's population is a complete modelling decision: which learner to use (logistic regression, random forest, gradient boosting, a support vector machine (SVM), a neural net or a MaxEnt-style (maximum entropy) model), its hyperparameters, and which of the 33 variables it may see. NSGA-II (Non-dominated Sorting Genetic Algorithm II) evolves these toward two goals at once: high accuracy and few variables. Instead of one winner, you get a menu of good models at every level of simplicity.</p>
 
         <h2>Lesson 1: the usual accuracy number lies</h2>
-        <p>Nearby locations are nearly duplicates, so ordinary random cross-validation leaks information between training and test sets. The same model scored an AUC of 0.90 with random folds and 0.83 when whole 100 km blocks were held out. Every result I report uses the spatial version.</p>
+        <p>Nearby locations are nearly duplicates, so ordinary random cross-validation leaks information between training and test sets. The same model scored an AUC (area under the ROC, or receiver operating characteristic, curve: 0.5 is guessing, 1 is perfect) of 0.90 with random folds and 0.83 when whole 100 km blocks were held out. Every result I report uses the spatial version.</p>
 
         <h2>Lesson 2: simpler models travel better</h2>
-        <p>Every search method I compared (grid search, random search, Bayesian optimization and a single-objective GA) reached about the same accuracy. What NSGA-II added was simplicity: its chosen model uses 15 of the 33 variables. For the real test I held out Kenya, Rwanda, Malawi, Uganda and Tanzania entirely, and the model still scored 0.85 there, with its suitable zones landing on the actual tea highlands.</p>
+        <p>Every search method I compared (grid search, random search, Bayesian optimization and a single-objective genetic algorithm, or GA) reached about the same accuracy. What NSGA-II added was simplicity: its chosen model uses 15 of the 33 variables. For the real test I held out Kenya, Rwanda, Malawi, Uganda and Tanzania entirely, and the model still scored 0.85 there, with its suitable zones landing on the actual tea highlands.</p>
 
         <h2>Lesson 3: India's tea lives inside China's</h2>
         <p>A model trained on China predicted India almost as well as China itself (AUC 0.73). A model trained on India failed on China, no better than a coin flip. The conditions where tea grows in India fall inside China's much wider range, but not the other way round.</p>
