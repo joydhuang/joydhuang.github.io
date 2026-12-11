@@ -14,11 +14,13 @@
 
 * { box-sizing: border-box; }
 
-*, *::before, *::after {
+/* The strawberry cursor is a little treat for the home-page hero only;
+   everywhere else uses the normal cursor so links stay easy to spot. */
+.hero, .hero * {
   cursor: url("strawberry-cursor.svg") 10 3, auto;
 }
 
-a, button, input, select, textarea, [role="button"] {
+.hero a {
   cursor: url("strawberry-cursor.svg") 10 3, pointer;
 }
 
@@ -595,3 +597,291 @@ h1 {
 
 .page-main { min-height: calc(100vh - 82px - 76px); }
 
+
+/* ---- photo in the hero orbit ---- */
+.orbit-photo {
+  width: 58%;
+  overflow: hidden;
+  font-size: 92px;
+}
+
+.orbit-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(8deg) scale(1.12); /* cancel the circle's tilt so the photo sits level */
+}
+
+.orbit-dot { z-index: 1; }
+
+/* ---- intro links ---- */
+.about-content p a { text-underline-offset: 4px; }
+.about-content p a:hover { color: var(--blue); }
+
+.social-links {
+  display: flex;
+  gap: 14px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.social-links a:hover { background: var(--green); transform: translateY(-2px); }
+
+.social-links svg { width: 18px; height: 18px; fill: currentColor; }
+.social-links svg[fill="none"] { fill: none; }
+
+@media (max-width: 700px) {
+  .orbit-photo { font-size: 72px; }
+}
+
+/* ---- featured project cards ---- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.feature-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--green);
+}
+
+.feature-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-bottom: 1px solid var(--ink);
+  background: #fff;
+  overflow: hidden;
+}
+
+.feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.feature-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 20px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+}
+
+.feature-body h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.feature-body h3 a { text-decoration: none; }
+.feature-body h3 a:hover { color: var(--blue); }
+
+.feature-body p {
+  flex: 1;
+  margin: 10px 0 16px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.feature-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.feature-links a {
+  font-size: 13px;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+.feature-links a:hover { color: var(--blue); }
+
+.project-badge {
+  padding: 3px 10px;
+  background: var(--green);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.project-list-compact .project-row { min-height: 76px; }
+
+/* ---- notes ---- */
+.notes, .not-found {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 60px;
+  padding: 33px 0 68px;
+}
+
+.notes-content h2, .not-found h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.notes-content > p, .not-found > p {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.note-list {
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.note-link {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.note-link time {
+  grid-row: span 2;
+  padding-top: 3px;
+  color: var(--blue);
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.note-title { font-size: 17px; font-weight: 600; }
+.note-link:hover .note-title { color: var(--blue); }
+.note-summary { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+.not-found { grid-template-columns: 1fr; max-width: 640px; padding-top: 80px; }
+
+/* ---- a single note ---- */
+.post {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 0 72px;
+}
+
+.post .section-label a { color: inherit; text-underline-offset: 3px; }
+
+.post-title {
+  margin: 14px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5.5vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  animation: none;
+}
+
+.post-lede {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.post figure {
+  margin: 34px 0;
+  border: 1px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.post figure img { display: block; width: 100%; height: auto; }
+
+.post figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post h2 {
+  margin: 38px 0 0;
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.post p { font-size: 16px; line-height: 1.8; }
+.post > p:not(.section-label):not(.post-lede) { margin: 12px 0 0; }
+
+.post-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 36px !important;
+}
+
+.post-links a { font-weight: 700; text-underline-offset: 4px; }
+.post-links a:hover { color: var(--blue); }
+
+@media (max-width: 960px) {
+  .feature-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .notes { grid-template-columns: 1fr; gap: 21px; padding-block: 25px 48px; }
+  .note-link { grid-template-columns: 1fr; }
+  .note-link time { grid-row: auto; }
+  .post { padding-top: 32px; }
+}

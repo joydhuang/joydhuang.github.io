@@ -4,8 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3ec">
-  <meta name="description" content="The personal website of Joy Huang.">
+  <meta name="description" content="Joy Huang studies Economics and Digital & Computational Studies at Bates College. Projects, notes and resume.">
   <title>Joy Huang — Personal Website</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://joydhuang.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Joy Huang">
+  <meta property="og:title" content="Joy Huang — Personal Website">
+  <meta property="og:description" content="Joy Huang studies Economics and Digital & Computational Studies at Bates College. Projects, notes and resume.">
+  <meta property="og:url" content="https://joydhuang.github.io/">
+  <meta property="og:image" content="https://joydhuang.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -22,6 +34,7 @@
       <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html#about">About</a>
         <a href="projects.html">Projects</a>
+        <a href="notes.html">Notes</a>
         <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
         <a href="https://github.com/joydhuang" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -36,24 +49,35 @@
           <p class="hero-copy">A place for the things I make, the ideas I keep coming back to, and whatever I'm curious about next.</p>
           <a class="hero-link" href="#about">A little about me <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="orbit" aria-hidden="true">
-          <span class="orbit-ring"></span>
-          <span class="orbit-ring"></span>
-          <span class="orbit-dot"></span>
-          <span class="orbit-core">J</span>
-          <span class="orbit-label">joy's little corner</span>
+        <div class="orbit">
+          <span class="orbit-ring" aria-hidden="true"></span>
+          <span class="orbit-ring" aria-hidden="true"></span>
+          <span class="orbit-core orbit-photo">
+            <span aria-hidden="true">J</span>
+            <img src="me.jpg" alt="Photo of Joy Huang" onerror="this.remove()">
+          </span>
+          <span class="orbit-dot" aria-hidden="true"></span>
+          <span class="orbit-label" aria-hidden="true">joy's little corner</span>
         </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
         <p class="section-label">01 / About</p>
         <div class="about-content">
-          <h2 id="about-title">A work in progress,<br>by design.</h2>
-          <p>I'm building this space to bring my work, interests, and notes together in one place. More to come as I figure out what belongs here.</p>
-          <ul class="contact-links">
-            <li><a href="projects.html">See my projects →</a></li>
-            <li><a href="resume.html">Read my resume →</a></li>
-            <li><a href="contact.html">Get in touch →</a></li>
+          <h2 id="about-title">Economics, code,<br>and a lot of tea.</h2>
+          <p>I'm a senior at Bates College studying Economics and Digital &amp; Computational Studies, with minors in Mathematics and Asian Studies. I like using code and models to answer practical questions: how a shop should price against a rival, how to search a huge space of possibilities well, and where in the world tea could grow.</p>
+          <p>I spent 2025–26 as a visiting student in Economics and Management at St Catherine's College, Oxford. At Bates I've been a teaching assistant for Intro to Computer Science and vice president of the Consulting Club and the Tea Club, and I've worked in operations and e-commerce for a home decor start-up.</p>
+          <p>Take a look at my <a href="projects.html">projects</a> or my <a href="resume.html">resume</a>, or <a href="contact.html">say hello</a>.</p>
+          <ul class="social-links">
+            <li><a href="https://github.com/joydhuang" target="_blank" rel="noreferrer" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a></li>
+            <li><a href="https://www.linkedin.com/in/joydhuang/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            </a></li>
+            <li><a href="mailto:joydhuang@gmail.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+            </a></li>
           </ul>
         </div>
       </section>
