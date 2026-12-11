@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ec">
+  <meta name="description" content="A class talk and workshop on NEAT built from scratch and on reading what individual neurons learn.">
+  <title>Neural Networks II — Joy Huang</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="canonical" href="https://joydhuang.github.io/projects/neural-networks/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Joy Huang">
+  <meta property="og:title" content="Neural Networks II — Joy Huang">
+  <meta property="og:description" content="A class talk and workshop on NEAT built from scratch and on reading what individual neurons learn.">
+  <meta property="og:url" content="https://joydhuang.github.io/projects/neural-networks/">
+  <meta property="og:image" content="https://joydhuang.github.io/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../../index.html" aria-label="Joy Huang, home">
+        <span class="wordmark-mark" aria-hidden="true">J</span>
+        <span>Joy Huang</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../index.html#about">About</a>
+        <a href="../../projects.html" aria-current="page">Projects</a>
+        <a href="../../notes.html">Notes</a>
+        <a href="../../resume.html">Resume</a>
+        <a href="../../contact.html">Contact</a>
+        <a href="https://github.com/joydhuang" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+    </header>
+
+    <main id="main" class="page-main">
+      <article class="post post-wide" aria-labelledby="post-title">
+        <p class="section-label"><a href="../../projects.html">← Projects</a> · DCS 340 · Project II</p>
+        <h1 id="post-title" class="post-title">Neural Networks II: building NEAT and reading what grew</h1>
+        <p class="post-lede">The second half of a two-person class talk. My partner showed what NEAT does; I opened it up. I built NEAT from scratch and checked it against the original paper, then turned to a harder question: once a network has grown, can you tell what each neuron does?</p>
+
+        <figure class="slides-embed">
+          <object data="neural-networks-ii-slides.pdf#view=FitH" type="application/pdf" aria-label="Neural Networks II slides">
+            <p class="slides-fallback">Your browser can't show the slides here. <a href="neural-networks-ii-slides.pdf">Open the PDF</a>.</p>
+          </object>
+          <figcaption><a href="neural-networks-ii-slides.pdf" target="_blank" rel="noreferrer">Open slides (PDF) ↗</a> · <a href="neural-networks-ii-slides.pptx" download>Download PowerPoint ↓</a></figcaption>
+        </figure>
+
+        <h2>What's in the talk</h2>
+        <p>A NEAT genome is just a list of connection genes, each tagged with an innovation number that never changes. That one number is what makes crossover between differently shaped networks possible, and it avoids the "competing conventions" problem that breaks crossover by position. The second part asks how to read a network: top activations, the negative pole, ablation, and a label that could turn out to be wrong.</p>
+
+        <h2>Notebooks</h2>
+        <p>Each one opens as a page with its outputs, or download the <code>.ipynb</code> to run it in Jupyter or Colab.</p>
+        <div class="project-list">
+          <article class="project-row">
+            <span class="project-index" aria-hidden="true">01</span>
+            <div class="project-info">
+              <h3><a href="competing_conventions.html">Competing conventions</a></h3>
+              <p>The live demo. Two networks that compute the same thing with their hidden units in a different order: crossing them by position breaks the child, lining genes up by innovation number doesn't.</p>
+            </div>
+            <span class="file-links"><a href="competing_conventions.html">View</a> <a href="competing_conventions.ipynb" download>.ipynb ↓</a></span>
+          </article>
+          <article class="project-row">
+            <span class="project-index" aria-hidden="true">02</span>
+            <div class="project-info">
+              <h3><a href="neat_playground.html">Mini-NEAT playground</a></h3>
+              <p>NEAT written from the paper: genes, innovation numbers, mutation, crossover, speciation and an XOR run, with settings to change and the paper's results to replicate.</p>
+            </div>
+            <span class="file-links"><a href="neat_playground.html">View</a> <a href="neat_playground.ipynb" download>.ipynb ↓</a></span>
+          </article>
+          <article class="project-row">
+            <span class="project-index" aria-hidden="true">03</span>
+            <div class="project-info">
+              <h3><a href="be_the_interpreter.html">Be the interpreter</a></h3>
+              <p>The class activity. Pick a hidden neuron in a handwritten-digit network, label it, predict which new digits fire it, then switch it off and see what breaks.</p>
+            </div>
+            <span class="file-links"><a href="be_the_interpreter.html">View</a> <a href="be_the_interpreter.ipynb" download>.ipynb ↓</a></span>
+          </article>
+          <article class="project-row">
+            <span class="project-index" aria-hidden="true">04</span>
+            <div class="project-info">
+              <h3><a href="recession_indicator.html">Recession indicator (extra)</a></h3>
+              <p>A small neural network written in NumPy that learns a non-linear recession boundary from inflation and unemployment, with sliders to explore it.</p>
+            </div>
+            <span class="file-links"><a href="recession_indicator.html">View</a> <a href="recession_indicator.ipynb" download>.ipynb ↓</a></span>
+          </article>
+        </div>
+
+        <p class="post-note">Sources: Stanley &amp; Miikkulainen (2002), "Evolving Neural Networks through Augmenting Topologies"; Cammarata (2026) on neuron interpretability.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Joy Huang</span>
+      <a href="https://github.com/joydhuang" target="_blank" rel="noreferrer">Find me on GitHub ↗</a>
+    </footer>
+  </div>
+</body>
+</html>

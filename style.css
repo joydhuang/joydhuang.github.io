@@ -885,3 +885,47 @@ h1 {
   .note-link time { grid-row: auto; }
   .post { padding-top: 32px; }
 }
+
+/* ---- four featured cards: two per row ---- */
+.feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---- project detail page (slides + notebooks) ---- */
+.post-wide { max-width: 880px; }
+
+.slides-embed object {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0;
+}
+
+.slides-fallback { padding: 30px; text-align: center; }
+
+.post code {
+  padding: 1px 5px;
+  background: #e9e8de;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.post .project-list { margin-top: 20px; }
+.post .project-info p { margin: 4px 0 0; font-size: 14px; line-height: 1.6; }
+
+.file-links {
+  display: flex;
+  gap: 14px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.file-links a { text-underline-offset: 4px; }
+.file-links a:hover { color: var(--blue); }
+
+.post-note { margin-top: 36px !important; color: var(--muted); font-size: 13px !important; }
+
+@media (max-width: 700px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .slides-embed object { aspect-ratio: 4 / 3; }
+}
